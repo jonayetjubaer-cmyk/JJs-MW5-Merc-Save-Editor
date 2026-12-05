@@ -1,0 +1,31 @@
+[package]
+name = "scarab"
+version = "1.9.8-jonaex.1"
+edition = "2024"
+build = "build.rs"
+description = "Asset catalog generator for MechWarrior 5: Mercenaries"
+license = "MIT"
+repository = "https://github.com/FiendishDrWu/Scarab"
+readme = "README.md"
+publish = false
+
+[dependencies]
+byteorder = "1"
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+repak = { git = "https://github.com/trumank/repak.git", rev = "355b5f62f51959c7cc6dd5a51708646ef483065d" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+thiserror = "2"
+unreal_asset = "0.1.16"
+
+[build-dependencies]
+winresource = "0.1.31"
+
+[package.metadata.winresource]
+CompanyName = "Jonaex LTD"
+ProductName = "Scarab (Jonaex patched build)"
+FileDescription = "MW5 Asset Catalog Generator - Jonaex load-order fix"
+InternalName = "scarab"
+OriginalFilename = "scarab.exe"
+LegalCopyright = "Copyright © 2026 FiendishDrWu"

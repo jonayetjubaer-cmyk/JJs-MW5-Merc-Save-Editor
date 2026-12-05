@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "名前を付けて保存で作ったコピーで試してください。目標は進行中と完了済みの間で移動します。キャンペーンイベント、報酬、ミッションの再プレイはゲーム内での確認が必要です。",
   "No supported progress record in this save.": "このセーブに対応する進行記録がありません。",
   "Yes": "はい",
-  "No": "いいえ"
+  "No": "いいえ",
+  "Cap (0–255)": "上限 (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "上限を10まで引き上げました。10を超える値は保持されます。「パイロットに適用」をクリックしてください。",
+  "Community reference; older notes may differ from your game or mods.": "コミュニティの参考情報です。古い情報のため、現在のゲームやMODと異なる場合があります。",
+  "Description from the active catalog.": "使用中のカタログによる説明。",
+  "Fill caps to 10": "上限を10まで上げる",
+  "No description available for this trait yet. Community contributions are welcome.": "この特性の説明はまだありません。コミュニティからの情報提供を歓迎します。",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "FiendishDrWu氏のScarab {p0}を同梱しています。MW5のゲームフォルダーを選び、「Scarabで生成」で有効なMODを取り込みます。生成ファイルはエディターのローカルデータフォルダーに保存されます。外部のScarab実行ファイルも選択できます。",
+  "Several traits share that name. Use Browse to choose one.": "同じ名前の特性が複数あります。「参照」から選択してください。",
+  "Show asset IDs": "アセットIDを表示",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "上限は0～255の整数にしてください（標準ゲーム：10）。",
+  "relative folder name": "相対フォルダー名"
 }

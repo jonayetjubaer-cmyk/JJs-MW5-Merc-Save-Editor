@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "Mit Speichern unter eine Testkopie erstellen. Ziele wechseln zwischen Aktiv und Abgeschlossen. Kampagnenereignisse, Belohnungen und das Wiederholen von Missionen müssen im Spiel geprüft werden.",
   "No supported progress record in this save.": "Dieser Spielstand enthält keinen unterstützten Fortschrittseintrag.",
   "Yes": "Ja",
-  "No": "Nein"
+  "No": "Nein",
+  "Cap (0–255)": "Maximum (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "Grenzen auf 10 angehoben; höhere Werte beibehalten. Zum Übernehmen auf „Auf Pilot anwenden“ klicken.",
+  "Community reference; older notes may differ from your game or mods.": "Community-Referenz: Ältere Angaben können von deinem Spiel oder deinen Mods abweichen.",
+  "Description from the active catalog.": "Beschreibung aus dem aktiven Katalog.",
+  "Fill caps to 10": "Grenzen auf 10 anheben",
+  "No description available for this trait yet. Community contributions are welcome.": "Für diese Eigenschaft ist noch keine Beschreibung verfügbar. Beiträge aus der Community sind willkommen.",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "Scarab {p0} von FiendishDrWu ist enthalten. Wähle deinen MW5-Spielordner und dann „Mit Scarab generieren“, um aktivierte Mods einzubeziehen. Die Ausgabe wird im lokalen Datenordner des Editors gespeichert. Du kannst auch eine externe Scarab-Programmdatei auswählen.",
+  "Several traits share that name. Use Browse to choose one.": "Mehrere Eigenschaften haben diesen Namen. Wähle eine über Durchsuchen aus.",
+  "Show asset IDs": "Asset-IDs anzeigen",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "Grenzen müssen zwischen 0 und 255 liegen (Grundspiel: 10).",
+  "relative folder name": "relativer Ordnername"
 }

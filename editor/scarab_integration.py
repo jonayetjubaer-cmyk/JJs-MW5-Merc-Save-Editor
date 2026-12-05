@@ -9,13 +9,78 @@ from __future__ import annotations
 from dataclasses import dataclass
 import os
 import re
+import hashlib
+from pathlib import Path
+import shutil
 import subprocess
+import sys
 
 import catalog_source
 
 MINIMUM_SCARAB = "v1.7.4"
+BUNDLED_VERSION = "v1.9.8-jonaex.1"
+UPSTREAM_EXECUTABLE_SHA256 = "3e0a53e1e3c2e4ce1394f9a6b53822446745ebe2641592e0b238e840addd99a2"
+try:
+    # Generated before compilation: the editor embeds its own backend digests.
+    from _scarab_build import FILE_HASHES as BUNDLED_FILES
+except ImportError:
+    BUNDLED_FILES = {}
 DEFAULT_OUTPUT = "jj-catalog"
 _CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def bundled_executable() -> str | None:
+    """Locate the pinned backend shipped beside the editor; never download at runtime."""
+    for base in (Path(__file__).resolve().parent, Path(sys.argv[0]).resolve().parent):
+        path = base / "bundled" / "scarab" / "scarab.exe"
+        if path.is_file():
+            return str(path)
+    return None
+
+
+def default_executable(configured: str = "") -> str:
+    path = (configured or "").strip().strip('"')
+    bundled = bundled_executable()
+    if path and os.path.isfile(path):
+        # Migrate the known unpatched official build; keep other custom builds.
+        try:
+            if bundled and hashlib.sha256(Path(path).read_bytes()).hexdigest() == UPSTREAM_EXECUTABLE_SHA256:
+                return bundled
+        except OSError:
+            pass
+        return path
+    return bundled or path
+
+
+def _is_bundled(path: str) -> bool:
+    bundled = bundled_executable()
+    return bool(bundled) and os.path.normcase(os.path.abspath(path)) == os.path.normcase(bundled)
+
+
+def _runtime_dir() -> Path:
+    root = os.environ.get("LOCALAPPDATA") or os.path.expanduser("~")
+    return Path(root) / "MW5SaveEditor" / "Scarab" / BUNDLED_VERSION
+
+
+def _stage_bundled(executable: str) -> str:
+    """Scarab writes relative to its EXE, so run a copy in a writable data folder."""
+    source = Path(executable).parent
+    target = _runtime_dir()
+    if not BUNDLED_FILES:
+        raise ValueError("Bundled Scarab build information is missing. Run tools/bundle_scarab.py first.")
+    # Validate every file before copying anything executable.
+    for name, digest in BUNDLED_FILES.items():
+        if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"The bundled Scarab file failed verification: {name}")
+    if not (source / "LICENSE.txt").is_file():
+        raise ValueError("The bundled Scarab license is missing.")
+    target.mkdir(parents=True, exist_ok=True)
+    for name in (*BUNDLED_FILES, "LICENSE.txt"):
+        if not (target / name).is_file() or (target / name).read_bytes() != (source / name).read_bytes():
+            temporary = target / (name + ".tmp")
+            shutil.copyfile(source / name, temporary)
+            os.replace(temporary, target / name)
+    return str(target / "scarab.exe")
 
 
 @dataclass
@@ -40,7 +105,7 @@ def _clean_output_name(value: str) -> str:
 
 
 def output_dir_for(scarab_exe: str, output_name: str) -> str:
-    exe_dir = os.path.dirname(os.path.abspath(scarab_exe))
+    exe_dir = str(_runtime_dir()) if _is_bundled(scarab_exe) else os.path.dirname(os.path.abspath(scarab_exe))
     return os.path.abspath(os.path.join(exe_dir, _clean_output_name(output_name)))
 
 
@@ -59,7 +124,7 @@ def run_scarab(
     catalog_input_dir: str,
     *,
     build_report: bool = False,
-    timeout: int = 180,
+    timeout: int = 600,
 ) -> ScarabResult:
     """Run Scarab and validate the generated catalog folder."""
     scarab_exe = os.path.abspath((scarab_exe or "").strip().strip('"'))
@@ -72,6 +137,13 @@ def run_scarab(
         return ScarabResult(False, message="MW5 game folder was not found.")
     if not catalog_source.is_valid(catalog_input_dir):
         return ScarabResult(False, message="Built-in catalog bundle is not available.")
+
+    try:
+        output_name = _clean_output_name(output_name)
+        if _is_bundled(scarab_exe):
+            scarab_exe = _stage_bundled(scarab_exe)
+    except (OSError, ValueError) as exc:
+        return ScarabResult(False, message=str(exc))
 
     try:
         version_proc = subprocess.run(

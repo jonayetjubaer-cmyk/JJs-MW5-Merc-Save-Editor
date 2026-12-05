@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "Проверяйте на копии через «Сохранить как». Изменение переносит цели между активными и завершёнными. События кампании, награды и повтор миссий нужно проверять в игре.",
   "No supported progress record in this save.": "В сохранении нет поддерживаемой записи прогресса.",
   "Yes": "Да",
-  "No": "Нет"
+  "No": "Нет",
+  "Cap (0–255)": "Предел (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "Пределы подняты до 10; более высокие значения сохранены. Нажмите «Применить к пилоту».",
+  "Community reference; older notes may differ from your game or mods.": "Справочник сообщества: старые сведения могут отличаться от вашей игры или модов.",
+  "Description from the active catalog.": "Описание из активного каталога.",
+  "Fill caps to 10": "Поднять пределы до 10",
+  "No description available for this trait yet. Community contributions are welcome.": "Описание этой черты пока недоступно. Дополнения от сообщества приветствуются.",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "Scarab {p0} от FiendishDrWu включён в комплект. Выберите папку MW5 и нажмите «Создать с помощью Scarab», чтобы учесть включённые моды. Результат сохраняется в локальной папке данных редактора. Также можно выбрать внешний исполняемый файл Scarab.",
+  "Several traits share that name. Use Browse to choose one.": "Несколько черт имеют такое имя. Выберите нужную через «Обзор».",
+  "Show asset IDs": "Показывать ID ресурсов",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "Пределы должны быть от 0 до 255 (без модов: 10).",
+  "relative folder name": "относительное имя папки"
 }

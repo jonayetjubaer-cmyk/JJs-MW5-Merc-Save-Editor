@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.22.0
+- Fixed newly added pilots inheriting Mason's protected player slot when the
+  roster contains no regular pilots (#54). New pilots always receive a regular
+  slot and a fresh identity; the original commander stays untouched.
+- Pilot caps accept the save format's 0–255 range, including Pilot Overhaul
+  values above 10. Fill caps to 10 keeps higher values instead of lowering them.
+- Pilot trait lists show six rows and friendly names. The trait browser grows
+  with its dialog, supports optional asset IDs, and preserves exact identity
+  when names overlap. Selected-row descriptions and hover help include 169
+  community-reference descriptions, clearly marked as older/unverified notes.
+  External catalogs can supply their own descriptions; undocumented traits
+  show an explicit fallback. See editor/TRAIT_HELP.md to contribute.
+- Builds include **Scarab v1.9.8-jonaex.1**, a Jonaex patched build of
+  FiendishDrWu's MIT-licensed backend. It accepts integer-valued decimal load
+  orders such as `36.0` and `32.0` (Scarab #7), while rejecting fractions and
+  overflow without rounding. The included source, locked dependencies, tests,
+  MIT notice and exact compiler's Rust notices support rebuilding it. Runtime
+  verification uses per-build hashes embedded in the editor. Known unpatched
+  official v1.9.8 path settings migrate to the fixed bundle; other custom
+  executables remain usable. Generation runs from a writable data folder.
+- Added **Work Orders** editing for mech refits: view scheduled completion and
+  change days remaining for one or several selected orders. Thanks to Boivin92
+  for PR #48.
+- Validation: 152 editor tests, four Rust tests (35 numeric cases) and five
+  actual backend CLI/wrapper tests; the #54 attachment passes unchanged round-trip,
+  commander-only creation, cap-30 edits and Save As/reopen, with only RosterModel
+  changed. The bundled Scarab executable generates all four catalogs in an
+  isolated run. Windows build/metadata and trait layout checked. Mission
+  deployment and a real Pilot Overhaul Eternal save still need in-game testing.
+
 ## v1.21.0
 - Added a **Progress** tab with an experimental quest log ([#46](../../issues/46)).
   It shows in-game titles for 512 stock objectives and uses the game's

@@ -8,6 +8,7 @@ Run:  python gui.py
 from __future__ import annotations
 
 import datetime
+import copy
 import json
 import os
 import random
@@ -33,7 +34,7 @@ import cantina
 import progression
 from file_safety import ensure_backup, atomic_save
 
-from savefile import SaveFile, SKILLS, CAPPED_SKILLS, MAX_SKILL_CAP
+from savefile import SaveFile, Pilot, SKILLS, CAPPED_SKILLS, MAX_SKILL_CAP, VANILLA_SKILL_CAP
 
 
 def _resource_path(name: str) -> str:
@@ -57,6 +58,8 @@ from trait_catalog import (PILOT_TRAITS, MECH_TRAITS,
                            dropdown_values as trait_dropdown_values,
                            resolve as resolve_trait)
 import pilot_catalog
+import trait_catalog
+from picker_help import ListboxTooltip
 from savefile import weapon_class, hardpoint_class, ARMOR_PARTS, REAR_PARTS
 from stock_templates import max_armor_caps, stock_types
 
@@ -261,7 +264,7 @@ def _readable_combobox(parent, *, width: int, **kwargs) -> ttk.Combobox:
     return combo
 
 
-APP_VERSION = "1.21.0"
+APP_VERSION = "1.22.0"
 
 # update check (GitHub is the source of truth; Nexus may lag a release behind)
 GITHUB_REPO = "jonayetjubaer-cmyk/JJs-MW5-Merc-Save-Editor"
@@ -531,7 +534,7 @@ class EditorApp(tk.Tk):
         frm.pack(fill="both", expand=True, padx=12, pady=12)
         frm.columnconfigure(1, weight=1)
 
-        scarab_var = tk.StringVar(value=load_pref("scarab_exe", ""))
+        scarab_var = tk.StringVar(value=scarab_integration.default_executable(load_pref("scarab_exe", "")))
         mw5_var = tk.StringVar(value=load_pref("mw5_dir", ""))
         output_var = tk.StringVar(value=load_pref("scarab_output", scarab_integration.DEFAULT_OUTPUT))
         report_var = tk.BooleanVar(value=bool(load_pref("scarab_build_report", False)))
@@ -545,7 +548,7 @@ class EditorApp(tk.Tk):
             row=1, column=0, columnspan=3, sticky="w", pady=(2, 8))
         ttk.Label(
             frm,
-            text=(_('Scarab support is experimental. Use Scarab {p0} or newer to generate item_catalog.json.gz, mech_catalog.json.gz, trait_catalog.json.gz, and stock_templates.json.gz from your MW5 install and enabled mods.', p0=scarab_integration.MINIMUM_SCARAB)),
+            text=(_('Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.', p0=scarab_integration.BUNDLED_VERSION)),
             style="Muted.TLabel",
             wraplength=560,
             justify="left",
@@ -577,7 +580,7 @@ class EditorApp(tk.Tk):
         ttk.Label(frm, text=_('Output folder')).grid(row=5, column=0, sticky="w", pady=3)
         ttk.Entry(frm, textvariable=output_var, width=62).grid(
             row=5, column=1, sticky="ew", padx=(8, 6), pady=3)
-        ttk.Label(frm, text=_('relative to scarab.exe'), style="Muted.TLabel").grid(
+        ttk.Label(frm, text=_('relative folder name'), style="Muted.TLabel").grid(
             row=5, column=2, sticky="w", pady=3)
         ttk.Checkbutton(frm, text=_('Write catalog_build_report.json'), variable=report_var).grid(
             row=6, column=1, sticky="w", padx=(8, 0), pady=(2, 8))
@@ -622,6 +625,8 @@ class EditorApp(tk.Tk):
                 messagebox.showinfo(_('Output folder'), _('The output folder does not exist yet.'), parent=dlg)
 
         def finish_generate(result):
+            if not dlg.winfo_exists():
+                return
             generate_btn.configure(state="normal")
             close_btn.configure(state="normal")
             status_var.set(result.message)
@@ -645,15 +650,12 @@ class EditorApp(tk.Tk):
             close_btn.configure(state="disabled")
             status_var.set(_('Running Scarab...'))
             self.status.set(_('Running Scarab catalog generation...'))
+            # Tk variables must be read on the UI thread, before the worker starts.
+            args = (scarab_var.get(), mw5_var.get(), output_var.get(), trusted)
+            report = report_var.get()
 
             def worker():
-                result = scarab_integration.run_scarab(
-                    scarab_var.get(),
-                    mw5_var.get(),
-                    output_var.get(),
-                    trusted,
-                    build_report=report_var.get(),
-                )
+                result = scarab_integration.run_scarab(*args, build_report=report)
                 self._background_results.put((finish_generate, (result,)))
 
             threading.Thread(target=worker, daemon=True).start()
@@ -891,6 +893,7 @@ class EditorApp(tk.Tk):
         self.pilot_canvas.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
         form = ttk.Frame(self.pilot_canvas)
         self.pilot_form = form
+        form.columnconfigure(1, weight=1)
         window = self.pilot_canvas.create_window((0, 0), window=form, anchor="nw")
         form.bind("<Configure>", lambda e: self.pilot_canvas.configure(
             scrollregion=self.pilot_canvas.bbox("all")))
@@ -912,7 +915,7 @@ class EditorApp(tk.Tk):
         ttk.Separator(form, orient="horizontal").grid(row=3, column=0, columnspan=3, sticky="ew", pady=6)
         ttk.Label(form, text=_('Skill'), font=("", 9, "bold")).grid(row=4, column=0, sticky="w")
         ttk.Label(form, text=_('XP'), font=("", 9, "bold")).grid(row=4, column=1, sticky="w")
-        ttk.Label(form, text=_('Cap (max 10)'), font=("", 9, "bold")).grid(row=4, column=2, sticky="w")
+        ttk.Label(form, text=_('Cap (0–255)'), font=("", 9, "bold")).grid(row=4, column=2, sticky="w")
         for i, sk in enumerate(SKILLS):
             r = 5 + i
             ttk.Label(form, text=_(sk)).grid(row=r, column=0, sticky="w", pady=1)
@@ -929,7 +932,7 @@ class EditorApp(tk.Tk):
         br = 5 + len(SKILLS)
         ttk.Button(form, text=_('Apply to Pilot'), command=self.on_apply_pilot).grid(
             row=br, column=0, columnspan=2, sticky="w", pady=8)
-        ttk.Button(form, text=_('Max caps (10)'), command=self.on_max_caps).grid(
+        ttk.Button(form, text=_('Fill caps to 10'), command=self.on_max_caps).grid(
             row=br, column=2, sticky="w", pady=8)
 
         # -- traits (apply immediately; no "Apply to Pilot" needed) --
@@ -937,18 +940,24 @@ class EditorApp(tk.Tk):
         ttk.Separator(form, orient="horizontal").grid(row=tr, column=0, columnspan=3, sticky="ew", pady=6)
         ttk.Label(form, text=_('Traits'), font=("", 9, "bold")).grid(row=tr + 1, column=0, sticky="w")
         tlf = ttk.Frame(form)
-        tlf.grid(row=tr + 2, column=0, columnspan=3, sticky="w")
-        self.pilot_trait_list = tk.Listbox(tlf, height=4, width=38, exportselection=False)
-        self.pilot_trait_list.pack(side="left", fill="y")
+        tlf.grid(row=tr + 2, column=0, columnspan=3, sticky="ew")
+        self._pilot_trait_assets = []
+        self.pilot_trait_list = tk.Listbox(tlf, height=6, width=38, exportselection=False)
+        self.pilot_trait_list.pack(side="left", fill="both", expand=True)
         ptsb = ttk.Scrollbar(tlf, command=self.pilot_trait_list.yview)
         self.pilot_trait_list.configure(yscrollcommand=ptsb.set)
         ptsb.pack(side="left", fill="y")
+        self.pilot_trait_tooltip = ListboxTooltip(
+            self.pilot_trait_list,
+            lambda index: trait_catalog.help_text(self._pilot_trait_assets[index]),
+        )
         taf = ttk.Frame(form)
         taf.grid(row=tr + 3, column=0, columnspan=3, sticky="w", pady=4)
         self.pilot_trait_var = tk.StringVar()
         self.pilot_trait_cb = SearchablePicker(
             taf, textvariable=self.pilot_trait_var, width=44,
             title=_('Choose pilot trait'),
+            labeler=trait_catalog.choice_label, details=trait_catalog.help_text,
         )
         self.pilot_trait_cb.pack(side="left")
         ttk.Button(taf, text=_('Add'), command=self.on_add_pilot_trait).pack(side="left", padx=4)
@@ -2257,9 +2266,10 @@ class EditorApp(tk.Tk):
             idx = self._selected_pilot_index()
             pilot = self.save.pilots()[idx] if (self.save and idx is not None) else None
         self.pilot_trait_list.delete(0, "end")
+        self._pilot_trait_assets = pilot.traits() if pilot else []
         if pilot:
-            for t in pilot.traits():
-                self.pilot_trait_list.insert("end", t)
+            for t in self._pilot_trait_assets:
+                self.pilot_trait_list.insert("end", trait_catalog.friendly_name(t))
         self.pilot_trait_cb["values"] = trait_dropdown_values(
             self.traitcat.get("pilot", []), PILOT_TRAITS)
 
@@ -2269,7 +2279,10 @@ class EditorApp(tk.Tk):
         idx = self._selected_pilot_index()
         if idx is None:
             return self._need_selection()
-        name = resolve_trait(self.pilot_trait_var.get())
+        choice = self.pilot_trait_cb.resolved_value()
+        if choice is None:
+            return messagebox.showinfo(_('Pick trait'), _('Several traits share that name. Use Browse to choose one.'))
+        name = resolve_trait(choice)
         if not name:
             return messagebox.showinfo(_('Pick trait'), _('Choose or type a pilot trait asset name.'))
         p = self.save.pilots()[idx]
@@ -2291,8 +2304,8 @@ class EditorApp(tk.Tk):
         sel = self.pilot_trait_list.curselection()
         if not sel:
             return self._need_selection()
-        name = self.pilot_trait_list.get(sel[0])
         p = self.save.pilots()[idx]
+        name = p.traits()[sel[0]]
         if self.save.remove_pilot_trait(p, name):
             self._refresh_pilot_traits(p)
             self.status.set(_("Removed trait '{p0}' from {p1}. Remember to Save.", p0=name, p1=p.callsign))
@@ -2312,7 +2325,17 @@ class EditorApp(tk.Tk):
                     not 0 <= value <= 2147483647 for value in xp.values()):
                 raise ValueError("Salary and XP must be between 0 and 2,147,483,647.")
             if any(not 0 <= value <= MAX_SKILL_CAP for value in caps.values()):
-                raise ValueError("Skill caps must be between 0 and 10.")
+                raise ValueError(_("Skill caps must be between 0 and 255 (vanilla: 10)."))
+            edited = Pilot(copy.deepcopy(p.element))
+            edited.callsign = self.pilot_vars["callsign"].get()
+            edited.full_name = self.pilot_vars["full_name"].get()
+            edited.salary = salary
+            for sk in SKILLS:
+                edited.set_skill(sk, xp[sk])
+                if sk in CAPPED_SKILLS:
+                    edited.set_skill_cap(sk, caps[sk])
+            # Preflight above prevents partial edits. Apply to the original
+            # properties so existing Pilot/PersonaData references stay valid.
             p.callsign = self.pilot_vars["callsign"].get()
             p.full_name = self.pilot_vars["full_name"].get()
             p.salary = salary
@@ -2328,12 +2351,18 @@ class EditorApp(tk.Tk):
             messagebox.showerror(_('Invalid input'), _('Salary, skill XP and caps must be whole numbers.\n{p0}', p0=exc))
 
     def on_max_caps(self):
-        """Fill the cap fields for the selected pilot with the max (10)."""
+        """Fill vanilla caps without silently reducing existing modded caps."""
         if self._selected_pilot_index() is None:
             return self._need_selection()
         for sk in CAPPED_SKILLS:
-            self.pilot_vars[f"cap_{sk}"].set(str(MAX_SKILL_CAP))
-        self.status.set(_("Caps set to 10 — click 'Apply to Pilot' to save the change."))
+            var = self.pilot_vars[f"cap_{sk}"]
+            try:
+                current = int(var.get())
+            except ValueError:
+                continue  # Keep invalid pending input visible for correction.
+            if 0 <= current < VANILLA_SKILL_CAP:
+                var.set(str(VANILLA_SKILL_CAP))
+        self.status.set(_("Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply."))
 
     def on_add_pilot(self):
         if not self._guard():
@@ -3120,11 +3149,14 @@ class ChassisDialog(LocalizedDialog):
 
 class SearchablePicker(ttk.Frame):
     """Editable asset field with an owned, searchable selection window."""
-    def __init__(self, parent, *, textvariable, width, title):
+    def __init__(self, parent, *, textvariable, width, title, labeler=None, details=None):
         super().__init__(parent)
         self.variable = textvariable
         self.values = ()
         self.title = title
+        self.labeler = labeler
+        self.details = details
+        self._selected_value = None
         ttk.Entry(self, textvariable=textvariable, width=width).pack(side="left", fill="x", expand=True)
         ttk.Button(self, text=_('Browse…'), command=self._browse).pack(side="left", padx=(4, 0))
 
@@ -3138,17 +3170,34 @@ class SearchablePicker(ttk.Frame):
             super().__setitem__(key, value)
 
     def _browse(self):
-        dialog = SearchChoiceDialog(self.winfo_toplevel(), self.title, self.values)
+        dialog = SearchChoiceDialog(self.winfo_toplevel(), self.title, self.values,
+                                    labeler=self.labeler, details=self.details)
         if dialog.result is not None:
-            self.variable.set(dialog.result)
+            self._selected_value = dialog.result
+            self.variable.set(self.labeler(dialog.result) if self.labeler else dialog.result)
+
+    def resolved_value(self):
+        """Keep distinct assets distinct even when their readable names match."""
+        text = self.variable.get().strip()
+        if not self.labeler:
+            return text
+        if self._selected_value is not None and text == self.labeler(self._selected_value):
+            return self._selected_value
+        matches = [value for value in self.values if text == self.labeler(value)]
+        if len(matches) > 1:
+            return None
+        return matches[0] if matches else text
 
 
 class SearchChoiceDialog(LocalizedDialog):
-    def __init__(self, parent, title, values):
+    def __init__(self, parent, title, values, *, labeler=None, details=None):
         self.values = tuple(values)
+        self.labeler = labeler
+        self.details = details
         super().__init__(parent, title)
 
     def body(self, master):
+        self.body_frame = master
         ttk.Label(master, text=_('Search, select a result, then press OK:')).pack(anchor="w")
         self.query = tk.StringVar()
         entry = ttk.Entry(master, textvariable=self.query, width=48)
@@ -3165,24 +3214,66 @@ class SearchChoiceDialog(LocalizedDialog):
         horizontal.grid(row=1, column=0, sticky="ew")
         self.results.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
         self.results.bind("<Double-Button-1>", lambda e: self.ok())
+        if self.labeler:
+            self.show_ids = tk.BooleanVar(self, False)
+            ttk.Checkbutton(master, text=_('Show asset IDs'), variable=self.show_ids,
+                            command=self._redraw).pack(anchor='w', pady=(4, 0))
+        if self.details:
+            self.detail_var = tk.StringVar(self)
+            self.detail_label = ttk.Label(master, textvariable=self.detail_var,
+                                          wraplength=460, justify='left')
+            self.detail_label.pack(fill='x', pady=(6, 0))
+            self.detail_label.bind('<Configure>', lambda event:
+                                   self.detail_label.configure(wraplength=max(120, event.width)))
+            self.results.bind('<<ListboxSelect>>', lambda event: self._update_details())
+            self.tooltip = ListboxTooltip(self.results,
+                                          lambda index: self.details(self._visible_values[index]))
         self.query.trace_add("write", lambda *args: self._filter())
         self._filter()
         return entry
 
+    def buttonbox(self):
+        super().buttonbox()
+        # simpledialog.Dialog packs its body without fill/expand. Grid weights
+        # on the inner list alone cannot make a resized dialog grow its results.
+        self.body_frame.pack_configure(fill='both', expand=True)
+        self.resizable(True, True)
+
+    def _redraw(self):
+        selection = self.results.curselection()
+        selected = self._visible_values[selection[0]] if selection else None
+        self._filter()
+        if selected in self._visible_values:
+            index = self._visible_values.index(selected)
+            self.results.selection_clear(0, 'end')
+            self.results.selection_set(index)
+            self.results.see(index)
+            self._update_details()
+
+    def _update_details(self):
+        if self.details:
+            selection = self.results.curselection()
+            text = self.details(self._visible_values[selection[0]]) if selection else ''
+            self.detail_var.set(text)
+
     def _filter(self):
         text = self.query.get().strip().casefold()
         self.results.delete(0, "end")
+        self._visible_values = []
         for value in self.values:
             if text in value.casefold():
-                self.results.insert("end", value)
+                self._visible_values.append(value)
+                label = self.labeler(value) if self.labeler and not self.show_ids.get() else value
+                self.results.insert("end", label)
         if self.results.size():
             self.results.selection_set(0)
+        self._update_details()
 
     def validate(self):
         return bool(self.results.curselection())
 
     def apply(self):
-        self.result = self.results.get(self.results.curselection()[0])
+        self.result = self._visible_values[self.results.curselection()[0]]
 
 
 if __name__ == "__main__":

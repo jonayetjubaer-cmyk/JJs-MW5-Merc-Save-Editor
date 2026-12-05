@@ -41,6 +41,15 @@ jobs:
       - name: Install build dependencies
         run: pip install nuitka
 
+      - name: Set up Rust for the patched Scarab backend
+        run: rustup toolchain install stable --profile minimal --component rust-docs
+
+      - name: Build patched Scarab backend and license notices
+        run: python tools/bundle_scarab.py
+
+      - name: Test patched Scarab against mod metadata fixtures
+        run: python tools/test_scarab_backend.py
+
       - name: Run regression tests
         run: python -m unittest discover -s editor -p "test_*.py"
 
@@ -64,6 +73,7 @@ jobs:
         shell: pwsh
         run: |
           python -m nuitka --standalone --enable-plugin=tk-inter `
+            --include-module=_scarab_build `
             --windows-console-mode=disable `
             --windows-icon-from-ico=editor/app_icon.ico `
             --include-data-files=editor/app_icon.ico=app_icon.ico `
@@ -73,6 +83,7 @@ jobs:
             --include-data-files=editor/quest_titles.json=quest_titles.json `
             --include-data-files=editor/mech_catalog.json.gz=mech_catalog.json.gz `
             --include-data-files=editor/trait_catalog.json.gz=trait_catalog.json.gz `
+            --include-data-files=editor/trait_help.json=trait_help.json `
             --include-data-files=editor/pilot_catalog.json.gz=pilot_catalog.json.gz `
             --include-data-files=editor/stock_templates.json.gz=stock_templates.json.gz `
             --include-data-dir=editor/locales=locales `
@@ -91,6 +102,8 @@ jobs:
         run: |
           Rename-Item build_out/gui.dist JJsaveEditor
           Copy-Item LICENSE build_out/JJsaveEditor/LICENSE.txt
+          # Ship the patched backend with its build provenance and license notices.
+          Copy-Item editor/bundled build_out/JJsaveEditor/bundled -Recurse
 
       - name: Verify company metadata and bundled languages
         shell: pwsh
@@ -98,6 +111,11 @@ jobs:
           $info = (Get-Item build_out/JJsaveEditor/JJsaveEditor.exe).VersionInfo
           if ($info.CompanyName -ne 'Jonaex LTD') { throw 'Incorrect company metadata' }
           if ($info.LegalCopyright -notmatch 'Jonaex LTD') { throw 'Incorrect copyright metadata' }
+          if (-not (Test-Path build_out/JJsaveEditor/bundled/scarab/scarab.exe)) { throw 'Missing bundled Scarab' }
+          if (-not (Test-Path build_out/JJsaveEditor/bundled/scarab/LICENSE.txt)) { throw 'Missing Scarab license' }
+          if (-not (Test-Path build_out/JJsaveEditor/bundled/scarab/THIRD_PARTY_LICENSES.html)) { throw 'Missing Scarab dependency notices' }
+          if (-not (Test-Path build_out/JJsaveEditor/bundled/scarab/RUST-LICENSES.html)) { throw 'Missing Rust library notices' }
+          if (-not (Test-Path build_out/JJsaveEditor/bundled/scarab/BUILD-INFO.json)) { throw 'Missing Scarab build provenance' }
           foreach ($language in @('en', 'fr', 'de', 'ru', 'ja', 'es-419')) {
             $path = "build_out/JJsaveEditor/locales/$language.json"
             if (-not (Test-Path -LiteralPath $path)) { throw "Missing language: $language" }

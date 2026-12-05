@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.",
   "No supported progress record in this save.": "No supported progress record in this save.",
   "Yes": "Yes",
-  "No": "No"
+  "No": "No",
+  "Cap (0–255)": "Cap (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.",
+  "Community reference; older notes may differ from your game or mods.": "Community reference; older notes may differ from your game or mods.",
+  "Description from the active catalog.": "Description from the active catalog.",
+  "Fill caps to 10": "Fill caps to 10",
+  "No description available for this trait yet. Community contributions are welcome.": "No description available for this trait yet. Community contributions are welcome.",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.",
+  "Several traits share that name. Use Browse to choose one.": "Several traits share that name. Use Browse to choose one.",
+  "Show asset IDs": "Show asset IDs",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "Skill caps must be between 0 and 255 (vanilla: 10).",
+  "relative folder name": "relative folder name"
 }

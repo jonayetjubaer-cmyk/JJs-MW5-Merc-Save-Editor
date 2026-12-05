@@ -1077,7 +1077,9 @@ SKILLS = ["Gunnery", "Ballistics", "Energy", "Missile",
 # Skills that use the 1-10 cap system (Gunnery/Piloting don't -- their cap is 0).
 CAPPED_SKILLS = ["Ballistics", "Energy", "Missile",
                  "Evasiveness", "Shielding", "HeatManagement"]
-MAX_SKILL_CAP = 10
+VANILLA_SKILL_CAP = 10
+# SkillCap is an unsigned byte. Mods such as Pilot Overhaul use values > 10.
+MAX_SKILL_CAP = 255
 
 
 class Pilot:
@@ -1149,8 +1151,9 @@ class Pilot:
             _set_leaf(exp, write_int(value))
 
     def skill_cap(self, name: str) -> int:
-        """A skill's cap (max potential), 0-10. The 6 sub-skills (Ballistics,
-        Energy, Missile, Evasiveness, Shielding, HeatManagement) use 1-10;
+        """A skill's saved cap (0-255; normally 0-10 in the stock game).
+        The 6 sub-skills (Ballistics, Energy, Missile, Evasiveness,
+        Shielding, HeatManagement) use caps;
         Gunnery and Piloting are always 0 (they don't use the cap system)."""
         sk = self.element.get("Skills")
         if sk is None or sk.decoded is None:
@@ -1159,9 +1162,13 @@ class Pilot:
         if node is None or node.decoded is None:
             return 0
         cap = node.decoded.get("SkillCap")
+        if cap is not None and cap.type == "IntProperty" and len(cap.raw_payload) == 4:
+            return read_int(cap.raw_payload)
         return cap.raw_payload[0] if cap and cap.raw_payload else 0
 
     def set_skill_cap(self, name: str, value: int):
+        if type(value) is not int or not 0 <= value <= MAX_SKILL_CAP:
+            raise ValueError("Skill caps must be whole numbers between 0 and 255.")
         sk = self.element.get("Skills")
         if sk is None or sk.decoded is None:
             return
@@ -1170,8 +1177,12 @@ class Pilot:
             return
         cap = node.decoded.get("SkillCap")
         if cap is not None:
-            # SkillCap is a 1-byte ByteProperty; size stays 1, so just swap the byte.
-            cap.raw_payload = bytes([max(0, min(255, int(value)))])
+            if cap.type == "ByteProperty" and len(cap.raw_payload) == 1:
+                cap.raw_payload = bytes([value])
+            elif cap.type == "IntProperty" and len(cap.raw_payload) == 4:
+                _set_leaf(cap, write_int(value))
+            else:
+                raise ValueError(f"Unsupported SkillCap layout for {name}.")
 
     @property
     def salary(self) -> int:
@@ -2343,6 +2354,8 @@ class SaveFile:
         donor's are kept when omitted. Returns the new Pilot."""
         roster = self.model("RosterModel").plist.get("PilotRoster").decoded
         # pick a non-commander donor (LockedPlayerSlot == ...::None)
+        if not roster.elements:
+            raise ValueError("A pilot is needed in the roster as a creation template.")
         donor_idx = 0
         for i, el in enumerate(roster.elements):
             slot = el.get("LockedPlayerSlot")
@@ -2351,6 +2364,9 @@ class SaveFile:
                 break
         clone = copy.deepcopy(roster.elements[donor_idx])
         pilot = Pilot(clone)
+        # A commander-only roster falls back to its player pilot. Never carry
+        # that protected slot into a new hire: MW5 hides it from deployment (#54).
+        pilot.make_regular()
         pilot.persona_id = uuid.uuid4().bytes
         pilot.callsign = callsign
         pilot.full_name = full_name if full_name is not None else callsign

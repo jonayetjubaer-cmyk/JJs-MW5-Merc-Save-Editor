@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "Testez sur une copie créée avec Enregistrer sous. Les objectifs passent entre Actif et Terminé. Les événements, les récompenses et la reprise des missions doivent être testés en jeu.",
   "No supported progress record in this save.": "Aucun enregistrement de progression compatible dans cette sauvegarde.",
   "Yes": "Oui",
-  "No": "Non"
+  "No": "Non",
+  "Cap (0–255)": "Plafond (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "Plafonds portés à 10 ; valeurs supérieures conservées. Cliquez sur « Appliquer au pilote ».",
+  "Community reference; older notes may differ from your game or mods.": "Référence communautaire : ces anciennes notes peuvent différer de votre jeu ou de vos mods.",
+  "Description from the active catalog.": "Description du catalogue actif.",
+  "Fill caps to 10": "Porter les plafonds à 10",
+  "No description available for this trait yet. Community contributions are welcome.": "Aucune description disponible pour ce trait. Les contributions sont les bienvenues.",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "Scarab {p0} de FiendishDrWu est inclus. Sélectionnez le dossier de MW5, puis « Générer avec Scarab » pour inclure les mods activés. Les fichiers générés sont enregistrés dans le dossier local de données de l’éditeur. Vous pouvez aussi sélectionner un exécutable Scarab externe.",
+  "Several traits share that name. Use Browse to choose one.": "Plusieurs traits portent ce nom. Utilisez Parcourir pour en choisir un.",
+  "Show asset IDs": "Afficher les identifiants d’assets",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "Les plafonds doivent être compris entre 0 et 255 (jeu de base : 10).",
+  "relative folder name": "nom de dossier relatif"
 }

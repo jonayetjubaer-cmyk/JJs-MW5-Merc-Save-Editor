@@ -149,14 +149,27 @@ Yes — the mech and item lists include vanilla + DLC content. The game safely
 ignores anything from a DLC you don't own.
 
 **Does it support modded items, mechs, or traits?**
-Experimental support is being tested through
-[Scarab](https://github.com/FiendishDrWu/Scarab), FiendishDrWu's standalone
-catalog generator. Download
-[Scarab v1.7.4 or newer](https://github.com/FiendishDrWu/Scarab/releases/latest),
-then use **Catalogs...** to run it against your MW5 install and enabled mods.
+Version 1.22.0 includes
+[Scarab v1.9.8-jonaex.1](third_party/Scarab/README.md), a locally patched build
+of FiendishDrWu's MIT-licensed catalog generator. It fixes integral decimal
+load orders such as `36.0` in mod metadata (Scarab #7). Open **Catalogs...**,
+select your MW5 game folder and click **Generate with Scarab** to scan enabled
+mods. No separate Scarab download is needed in this build. Custom Scarab
+executables and existing catalog folders are still supported.
 The generated `.json.gz` catalogs load on the next editor launch. The normal
 built-in catalogs remain active unless you explicitly generate or choose a
 Scarab catalog folder.
+
+**Can I edit Pilot Overhaul pilots?**
+Pilot caps now accept 0–255, including saved caps above the vanilla limit of
+10. **Fill caps to 10** raises lower caps and keeps higher ones. Values are
+saved as supplied; the game and enabled mods determine their effect.
+
+**What do the pilot traits mean?**
+Browse shows friendly names, hover help and selected-trait descriptions. Use
+**Show asset IDs** to distinguish traits with the same name. The initial help
+uses an older community reference, marked in the UI; it may differ from your
+current game or mods. [Description contributions are welcome](editor/TRAIT_HELP.md).
 
 **What's the difference between an "exact" and "approximate" added mech?**
 If you already own a mech of that chassis, Add Mech makes a perfect duplicate.
@@ -185,6 +198,10 @@ there are no dependencies to run it from source:
 ```bash
 python editor/gui.py
 ```
+
+To include the verified Scarab backend when running from source, first run
+`python tools/bundle_scarab.py`. Build and attribution details are in
+[third_party/Scarab/README.md](third_party/Scarab/README.md).
 
 To rebuild the standalone EXE, install [Nuitka](https://nuitka.net/) (it will offer to
 download a C compiler on first run):

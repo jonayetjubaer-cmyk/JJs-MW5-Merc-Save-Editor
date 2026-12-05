@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "sources": {
+    "community-sheet": {
+      "title": "Community pilot trait reference supplied by xCav8r",
+      "url": "https://docs.google.com/spreadsheets/d/1X9K0V2EaCKTVbW_ld-XlYgh-imMhN_pplbK9xYmy5so/edit#gid=0",
+      "note": "Older community observations, not verified against MW5 1.15.399 or mod overrides. Snapshot reviewed 2026-12-05."
+    }
+  },
+  "traits": {
+    "Affinity_Annihilator_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Archer_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_ArcticWolf_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Assassin_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Assault_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Atlas_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Awesome_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Banshee_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_BattleMaster_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Behemoth_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_BlackHawk_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_BlackKnight_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Blackjack_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Bushwacker_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Cataphract_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Catapult_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_CauldronBorn_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Centurion_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Champion_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Charger_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Cicada_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Commando_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Crab_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Crusader_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Cyclops_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Daishi_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Dervish_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Dragon_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Dragonfly_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Enforcer_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Fenris_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Firemoth_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Firestarter_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Flea_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Freeman_Jenner_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Gladiator_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Grasshopper_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Griffin_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Hankyu_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Hatamoto-Chi_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Hatchetman_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Heavy_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Highlander_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Hunchback_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_JagerMech_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Javelin_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Jenner_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_KingCrab_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Kintaro_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Kodiak_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Koshi_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Kraken_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Light_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Linebacker_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Loaderking_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Locust_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Loki_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Longbow_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_MadCat_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_ManOWar_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Marauder_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Masakari_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Mauler_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Medium_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Naga_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_NightGyr_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Nightstar_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Nobori-Nin_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_NovaCat_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Orion_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Panther_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_PhoenixHawk_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Puma_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Quickdraw_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Raven_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Rifleman_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Ryoken_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_ShadowHawk_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Shadowcat_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Spider_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Stalker_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_StarAdder_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_SunSpider_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Sunder_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Supernova_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Thor_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Thunderbolt_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Trebuchet_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Uller_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_UrbanMech_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Victor_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Vindicator_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Vixen_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Vulcan_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Vulture_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Warhammer_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Wolfhound_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Wolverine_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Affinity_Zeus_Chassis_PilotTrait": {
+      "description": "Improves movement, reverse speed, torso twist and turning when using the matching chassis or weight class. The older community reference lists 10% movement/turning modifiers.",
+      "source": "community-sheet"
+    },
+    "Background_ClanGhostBear_PilotTrait": {
+      "description": "Clan origin with injury, recovery and survival benefits. The older community notes also list benefits to armor.",
+      "source": "community-sheet"
+    },
+    "Background_ClanJadeFalcon_PilotTrait": {
+      "description": "Clan origin with injury, recovery and survival benefits. The older community notes also list benefits to jump-jet thrust and duration.",
+      "source": "community-sheet"
+    },
+    "Background_ClanSmokeJaguar_PilotTrait": {
+      "description": "Clan origin with injury, recovery and survival benefits. The older community notes also list benefits to movement, turning, spread and range.",
+      "source": "community-sheet"
+    },
+    "Background_ClanWolf_PilotTrait": {
+      "description": "Clan origin with injury, recovery and survival benefits. The older community notes also list benefits to salvage shares and C-Bill payouts.",
+      "source": "community-sheet"
+    },
+    "Background_ConArtist_PilotTrait": {
+      "description": "Increases C-Bill payouts. The community reference lists a 5% bonus.",
+      "source": "community-sheet"
+    },
+    "Background_OldMoney_PilotTrait": {
+      "description": "Reported to reduce training costs. The community reference marks the amount as uncertain.",
+      "source": "community-sheet"
+    },
+    "Background_Scrapper_PilotTrait": {
+      "description": "Adds salvage shares. The community reference lists three extra shares.",
+      "source": "community-sheet"
+    },
+    "BitterEnd_PilotTrait": {
+      "description": "Increases internal structure. The community reference lists a 15% bonus.",
+      "source": "community-sheet"
+    },
+    "Bookworm_PilotTrait": {
+      "description": "Increases experience earned through training. The community reference lists a 15% bonus.",
+      "source": "community-sheet"
+    },
+    "Bulwark_PilotTrait": {
+      "description": "Increases armor. The community reference lists a 5% bonus.",
+      "source": "community-sheet"
+    },
+    "ClusterHitter_PilotTrait": {
+      "description": "Improves spread for cluster weapons, including LB-X, PPC-X, SRMs and LRMs. The community reference lists a 10% spread-radius change.",
+      "source": "community-sheet"
+    },
+    "Criminal_Davion_PilotTrait": {
+      "description": "A faction-related background. Community notes report lower C-Bill payouts and cheaper black-market purchases.",
+      "source": "community-sheet"
+    },
+    "Criminal_Kurita_PilotTrait": {
+      "description": "A faction-related background. Community notes report lower C-Bill payouts and cheaper black-market purchases.",
+      "source": "community-sheet"
+    },
+    "Criminal_Liao_PilotTrait": {
+      "description": "A faction-related background. Community notes report lower C-Bill payouts and cheaper black-market purchases.",
+      "source": "community-sheet"
+    },
+    "Criminal_Marik_PilotTrait": {
+      "description": "A faction-related background. Community notes report lower C-Bill payouts and cheaper black-market purchases.",
+      "source": "community-sheet"
+    },
+    "Criminal_Steiner_PilotTrait": {
+      "description": "A faction-related background. Community notes report lower C-Bill payouts and cheaper black-market purchases.",
+      "source": "community-sheet"
+    },
+    "EagleEyes_PilotTrait": {
+      "description": "Extends sensor range. The community reference lists an extra 100 metres.",
+      "source": "community-sheet"
+    },
+    "Expert_AC10_PilotTrait": {
+      "description": "Improves the matching autocannon calibre. The community reference lists 5% range, projectile-speed and spread modifiers for autocannon expertise.",
+      "source": "community-sheet"
+    },
+    "Expert_AC20_PilotTrait": {
+      "description": "Improves the matching autocannon calibre. The community reference lists 5% range, projectile-speed and spread modifiers for autocannon expertise.",
+      "source": "community-sheet"
+    },
+    "Expert_AC2_PilotTrait": {
+      "description": "Improves the matching autocannon calibre. The community reference lists 5% range, projectile-speed and spread modifiers for autocannon expertise.",
+      "source": "community-sheet"
+    },
+    "Expert_AC5_PilotTrait": {
+      "description": "Improves the matching autocannon calibre. The community reference lists 5% range, projectile-speed and spread modifiers for autocannon expertise.",
+      "source": "community-sheet"
+    },
+    "Expert_GaussRifle_PilotTrait": {
+      "description": "Improves Gauss rifle range and cooldown. The community reference lists 5% modifiers.",
+      "source": "community-sheet"
+    },
+    "Expert_LRM10_PilotTrait": {
+      "description": "Improves the matching LRM launcher size. Community notes list 5% range, 2.5% damage and 5% lower minimum range.",
+      "source": "community-sheet"
+    },
+    "Expert_LRM15_PilotTrait": {
+      "description": "Improves the matching LRM launcher size. Community notes list 5% range, 2.5% damage and 5% lower minimum range.",
+      "source": "community-sheet"
+    },
+    "Expert_LRM20_PilotTrait": {
+      "description": "Improves the matching LRM launcher size. Community notes list 5% range, 2.5% damage and 5% lower minimum range.",
+      "source": "community-sheet"
+    },
+    "Expert_LRM5_PilotTrait": {
+      "description": "Improves the matching LRM launcher size. Community notes list 5% range, 2.5% damage and 5% lower minimum range.",
+      "source": "community-sheet"
+    },
+    "Expert_LargeLaser_PilotTrait": {
+      "description": "Improves range and beam duration for the matching laser size. The community reference lists 5% modifiers.",
+      "source": "community-sheet"
+    },
+    "Expert_MediumLaser_PilotTrait": {
+      "description": "Improves range and beam duration for the matching laser size. The community reference lists 5% modifiers.",
+      "source": "community-sheet"
+    },
+    "Expert_SRM2_PilotTrait": {
+      "description": "Improves the matching SRM launcher size. Community notes list 5% range and 2.5% damage.",
+      "source": "community-sheet"
+    },
+    "Expert_SRM4_PilotTrait": {
+      "description": "Improves the matching SRM launcher size. Community notes list 5% range and 2.5% damage.",
+      "source": "community-sheet"
+    },
+    "Expert_SRM6_PilotTrait": {
+      "description": "Improves the matching SRM launcher size. Community notes list 5% range and 2.5% damage.",
+      "source": "community-sheet"
+    },
+    "Expert_SmallLaser_PilotTrait": {
+      "description": "Improves range and beam duration for the matching laser size. The community reference lists 5% modifiers.",
+      "source": "community-sheet"
+    },
+    "FastLearner_PilotTrait": {
+      "description": "Reduces training time. The community reference lists 25% faster training.",
+      "source": "community-sheet"
+    },
+    "Firebug_PilotTrait": {
+      "description": "Increases heat damage for flamers and SRMs. The community reference lists a 10% bonus.",
+      "source": "community-sheet"
+    },
+    "Graduate_NAIS_PilotTrait": {
+      "description": "A training-school trait with movement/turning bonuses and benefits for ballistic weapons, lasers and missiles, including Artemis. The older community notes list cooldown, heat, duration, minimum-range and spread modifiers.",
+      "source": "community-sheet"
+    },
+    "Graduate_Nagelring_PilotTrait": {
+      "description": "A training-school trait with turning/sensor bonuses and benefits for pulse lasers, LRMs (including Artemis) and Gauss rifles.",
+      "source": "community-sheet"
+    },
+    "Graduate_Princefield_PilotTrait": {
+      "description": "A training-school trait with turning/sensor/lock-on bonuses and benefits for large standard lasers, ER lasers and LRMs (including Artemis).",
+      "source": "community-sheet"
+    },
+    "Graduate_SunZhang_PilotTrait": {
+      "description": "A training-school trait with movement/turning bonuses and benefits for melee, lasers, SRMs (including Artemis) and PPCs.",
+      "source": "community-sheet"
+    },
+    "Hands-OnLearner_PilotTrait": {
+      "description": "Increases mission experience. The community reference lists a 15% bonus.",
+      "source": "community-sheet"
+    },
+    "Hatred_Davion_PilotTrait": {
+      "description": "A faction-related trait. Community notes list structure, acceleration and heat-capacity bonuses; conditions and current values need verification.",
+      "source": "community-sheet"
+    },
+    "Hatred_Kurita_PilotTrait": {
+      "description": "A faction-related trait. Community notes list structure, acceleration and heat-capacity bonuses; conditions and current values need verification.",
+      "source": "community-sheet"
+    },
+    "Hatred_Liao_PilotTrait": {
+      "description": "A faction-related trait. Community notes list structure, acceleration and heat-capacity bonuses; conditions and current values need verification.",
+      "source": "community-sheet"
+    },
+    "Hatred_Marik_PilotTrait": {
+      "description": "A faction-related trait. Community notes list structure, acceleration and heat-capacity bonuses; conditions and current values need verification.",
+      "source": "community-sheet"
+    },
+    "Hatred_Steiner_PilotTrait": {
+      "description": "A faction-related trait. Community notes list structure, acceleration and heat-capacity bonuses; conditions and current values need verification.",
+      "source": "community-sheet"
+    },
+    "HotDog_PilotTrait": {
+      "description": "Reduces heat generation. The community reference lists a 5% reduction.",
+      "source": "community-sheet"
+    },
+    "Master_Autocannon10_PilotTrait": {
+      "description": "Improves damage, cooldown, range and projectile speed for the matching autocannon calibre, including Ultra variants. The community reference lists 10% modifiers.",
+      "source": "community-sheet"
+    },
+    "Master_Autocannon20_PilotTrait": {
+      "description": "Improves damage, cooldown, range and projectile speed for the matching autocannon calibre, including Ultra variants. The community reference lists 10% modifiers.",
+      "source": "community-sheet"
+    },
+    "Master_Autocannon2_PilotTrait": {
+      "description": "Improves damage, cooldown, range and projectile speed for the matching autocannon calibre, including Ultra variants. The community reference lists 10% modifiers.",
+      "source": "community-sheet"
+    },
+    "Master_Autocannon5_PilotTrait": {
+      "description": "Improves damage, cooldown, range and projectile speed for the matching autocannon calibre, including Ultra variants. The community reference lists 10% modifiers.",
+      "source": "community-sheet"
+    },
+    "Master_Laser_PilotTrait": {
+      "description": "Extends laser range. The community reference lists a 10% bonus.",
+      "source": "community-sheet"
+    },
+    "Noble_Davion_PilotTrait": {
+      "description": "A faction-related background. Community notes list 5% higher C-Bill payouts and 5% lower market prices.",
+      "source": "community-sheet"
+    },
+    "Noble_Kurita_PilotTrait": {
+      "description": "A faction-related background. Community notes list 5% higher C-Bill payouts and 5% lower market prices.",
+      "source": "community-sheet"
+    },
+    "Noble_Liao_PilotTrait": {
+      "description": "A faction-related background. Community notes list 5% higher C-Bill payouts and 5% lower market prices.",
+      "source": "community-sheet"
+    },
+    "Noble_Marik_PilotTrait": {
+      "description": "A faction-related background. Community notes list 5% higher C-Bill payouts and 5% lower market prices.",
+      "source": "community-sheet"
+    },
+    "Noble_Steiner_PilotTrait": {
+      "description": "A faction-related background. Community notes list 5% higher C-Bill payouts and 5% lower market prices.",
+      "source": "community-sheet"
+    },
+    "Patriot_Davion_PilotTrait": {
+      "description": "A faction-related background. Community notes list 2.5% higher C-Bill payouts and two extra salvage shares.",
+      "source": "community-sheet"
+    },
+    "Patriot_Kurita_PilotTrait": {
+      "description": "A faction-related background. Community notes list 2.5% higher C-Bill payouts and two extra salvage shares.",
+      "source": "community-sheet"
+    },
+    "Patriot_Liao_PilotTrait": {
+      "description": "A faction-related background. Community notes list 2.5% higher C-Bill payouts and two extra salvage shares.",
+      "source": "community-sheet"
+    },
+    "Patriot_Marik_PilotTrait": {
+      "description": "A faction-related background. Community notes list 2.5% higher C-Bill payouts and two extra salvage shares.",
+      "source": "community-sheet"
+    },
+    "Patriot_Steiner_PilotTrait": {
+      "description": "A faction-related background. Community notes list 2.5% higher C-Bill payouts and two extra salvage shares.",
+      "source": "community-sheet"
+    },
+    "Precise_PilotTrait": {
+      "description": "Improves projectile range/speed and laser duration for supported weapons. The community reference covers autocannons, slug LB-X, Gauss rifles, rifles and PPCs.",
+      "source": "community-sheet"
+    },
+    "Specialist_Arena_PilotTrait": {
+      "description": "A mixed weapon bonus covering melee, rifles, PPC-X, binary/chemical lasers and SRMs. The community reference lists damage, cooldown, spread, range or duration modifiers depending on weapon type.",
+      "source": "community-sheet"
+    },
+    "Specialist_Autocannon_PilotTrait": {
+      "description": "Increases standard autocannon damage. The community reference lists a 5% bonus.",
+      "source": "community-sheet"
+    },
+    "Specialist_LRM_PilotTrait": {
+      "description": "Improves LRM spread. The community reference lists a 15% spread-radius change.",
+      "source": "community-sheet"
+    },
+    "Specialist_Laser_PilotTrait": {
+      "description": "Increases laser damage. The community reference lists a 5% bonus.",
+      "source": "community-sheet"
+    },
+    "Specialist_PointBlank_PilotTrait": {
+      "description": "Improves close-range damage from melee weapons, machine guns and flamers. The community reference lists a 5% bonus.",
+      "source": "community-sheet"
+    },
+    "Specialist_SRM_PilotTrait": {
+      "description": "Improves SRM spread. The community reference lists a 15% spread-radius change.",
+      "source": "community-sheet"
+    },
+    "SpeedDemon_PilotTrait": {
+      "description": "Improves movement and jump jets. The community reference lists 12.5% higher speed, 10% better turning and 5% jump-jet thrust/duration bonuses.",
+      "source": "community-sheet"
+    },
+    "TriggerDiscipline_PilotTrait": {
+      "description": "Changes autocannon firing and jamming behaviour. The community reference lists minimum-cooldown and ideal-jam-ratio modifiers; their current interpretation needs verification.",
+      "source": "community-sheet"
+    },
+    "Unbreakable_PilotTrait": {
+      "description": "Reduces the chance of injury and death and speeds recovery. The community reference lists 50% lower injury chance, 25% lower death chance and 25% faster recovery.",
+      "source": "community-sheet"
+    }
+  }
+}

@@ -467,5 +467,16 @@
   "Test on a Save As copy. Completion edits move saved objectives between Active and Completed. Campaign events, rewards and mission replay require in-game testing.": "Prueba con una copia creada mediante Guardar como. Los objetivos pasan entre Activo y Completado. Los eventos de campaña, las recompensas y la repetición de misiones requieren pruebas dentro del juego.",
   "No supported progress record in this save.": "Esta partida no contiene un registro de progreso compatible.",
   "Yes": "Sí",
-  "No": "No"
+  "No": "No",
+  "Cap (0–255)": "Límite (0–255)",
+  "Caps filled to 10; higher values kept. Click 'Apply to Pilot' to apply.": "Límites elevados a 10; se conservaron los valores superiores. Haz clic en «Aplicar al piloto».",
+  "Community reference; older notes may differ from your game or mods.": "Referencia de la comunidad: las notas antiguas pueden diferir de tu juego o mods.",
+  "Description from the active catalog.": "Descripción del catálogo activo.",
+  "Fill caps to 10": "Elevar límites a 10",
+  "No description available for this trait yet. Community contributions are welcome.": "Aún no hay descripción para este rasgo. Se agradecen los aportes de la comunidad.",
+  "Scarab {p0} by FiendishDrWu is included. Select your MW5 game folder, then Generate with Scarab to include enabled mods. Bundled output is stored in your local editor data folder. You can also select an external Scarab executable.": "Se incluye Scarab {p0} de FiendishDrWu. Selecciona la carpeta de MW5 y luego «Generar con Scarab» para incluir los mods activados. Los archivos se guardan en la carpeta local de datos del editor. También puedes seleccionar un ejecutable externo de Scarab.",
+  "Several traits share that name. Use Browse to choose one.": "Varios rasgos comparten ese nombre. Usa Examinar para elegir uno.",
+  "Show asset IDs": "Mostrar ID de recursos",
+  "Skill caps must be between 0 and 255 (vanilla: 10).": "Los límites deben estar entre 0 y 255 (juego base: 10).",
+  "relative folder name": "nombre de carpeta relativo"
 }
